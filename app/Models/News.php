@@ -1,0 +1,1 @@
+<?php namespace App\Models; class News extends ContentItem { protected $table='news'; protected $casts = ['is_published'=>'boolean','is_marked'=>'boolean','metadata'=>'array','published_at'=>'datetime','event_date'=>'date']; public function category(){ return $this->belongsTo(NewsCategory::class, 'category_id'); } }

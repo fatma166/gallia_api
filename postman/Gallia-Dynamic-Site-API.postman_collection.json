@@ -1,0 +1,164 @@
+{
+  "info": {
+    "_postman_id": "2f30f670-6cbb-48c1-a6d7-gallia-dynamic-site",
+    "name": "Gallia Dynamic Site API",
+    "description": "Collection لمراجعة كل محتوى الموقع الديناميكي من قاعدة البيانات: الصفحة الرئيسية، الصفحات العامة، الخدمات، الأخبار، الفعاليات، والمبادرات. نفذ Login أولاً لاستخدام طلبات الإضافة والتعديل.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" },
+    { "key": "pageId", "value": "1" },
+    { "key": "itemId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login as Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.token) pm.collectionVariables.set('token', data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@community.test\",\n  \"password\": \"password\"\n}" },
+            "url": "{{baseUrl}}/login"
+          }
+        },
+        {
+          "name": "Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Dynamic Content",
+      "item": [
+        { "name": "Home Aggregate", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/home" } },
+        { "name": "Settings and Logo", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/settings" } },
+        { "name": "All Pages", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages?per_page=50" } },
+        { "name": "Page: Home", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/home" } },
+        { "name": "Page: About", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/about" } },
+        { "name": "Page: Membership", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/membership" } },
+        { "name": "Page: Services", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/services" } },
+        { "name": "Page: News", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/news" } },
+        { "name": "Page: Events", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/events" } },
+        { "name": "Page: Initiatives", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/initiatives" } },
+        { "name": "Page: Education", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/education" } },
+        { "name": "Page: Cultural", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/cultural" } },
+        { "name": "Page: Sports", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/sports" } },
+        { "name": "Page: Social", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/social" } },
+        { "name": "Page: Legal Consultations", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/legal-consultations" } },
+        { "name": "Page: News Details", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/news-sudanese-diaspora-conference-2025" } },
+        { "name": "Page: Event Details", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/events-conference-2025" } },
+        { "name": "Page: Event Registration", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/pages/events-conference-2025-register" } }
+      ]
+    },
+    {
+      "name": "Public Resources",
+      "item": [
+        { "name": "Services", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/services" } },
+        { "name": "Service Details: membership", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/services/membership" } },
+        { "name": "News", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/news" } },
+        { "name": "Events", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/events" } },
+        { "name": "Initiatives", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/initiatives" } },
+        { "name": "Partners", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/partners" } }
+      ]
+    },
+    {
+      "name": "Manage Pages",
+      "item": [
+        {
+          "name": "Create Page",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"path\": \"/test-page\",\n  \"slug\": \"test-page\",\n  \"title\": \"صفحة تجريبية\",\n  \"excerpt\": \"ملخص الصفحة\",\n  \"body\": \"محتوى الصفحة من قاعدة البيانات\",\n  \"image\": \"/community-mark.png\",\n  \"images\": [{\"src\":\"/community-mark.png\",\"alt\":\"الجالية الإلكترونية\"}],\n  \"links\": [\"/\"],\n  \"is_published\": true\n}" },
+            "url": "{{baseUrl}}/pages"
+          }
+        },
+        {
+          "name": "Update Page",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"صفحة محدثة\",\n  \"body\": \"تم تعديل هذا المحتوى من API\",\n  \"is_published\": true\n}" },
+            "url": "{{baseUrl}}/pages/{{pageId}}"
+          }
+        },
+        {
+          "name": "Delete Page",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/pages/{{pageId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Manage Content Items",
+      "item": [
+        {
+          "name": "Create Service",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"خدمة جديدة\",\n  \"slug\": \"new-service\",\n  \"excerpt\": \"ملخص الخدمة\",\n  \"link\": \"/new-service\",\n  \"is_published\": true\n}" },
+            "url": "{{baseUrl}}/services"
+          }
+        },
+        {
+          "name": "Create News",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"خبر جديد\",\n  \"slug\": \"new-news\",\n  \"excerpt\": \"ملخص الخبر\",\n  \"body\": \"نص الخبر\",\n  \"is_published\": true\n}" },
+            "url": "{{baseUrl}}/news"
+          }
+        },
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"فعالية جديدة\",\n  \"slug\": \"new-event\",\n  \"excerpt\": \"ملخص الفعالية\",\n  \"event_date\": \"2026-08-01\",\n  \"is_published\": true\n}" },
+            "url": "{{baseUrl}}/events"
+          }
+        }
+      ]
+    }
+  ]
+}

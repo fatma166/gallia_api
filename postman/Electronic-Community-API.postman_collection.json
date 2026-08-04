@@ -1,0 +1,70 @@
+{
+  "info": {
+    "_postman_id": "cf4b3fca-7511-4e25-b688-electronic-community",
+    "name": "Electronic Community Laravel API",
+    "description": "استورد الملف ثم نفّذ Login؛ التوكن يُحفظ تلقائياً في المتغير token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" },
+    { "key": "itemId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login as Admin",
+          "request": { "method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"email\": \"admin@community.test\",\n  \"password\": \"password\"\n}"}, "url": "{{baseUrl}}/login" },
+          "event": [{"listen":"test","script":{"exec":["const data = pm.response.json();", "pm.collectionVariables.set('token', data.token);"]}}]
+        },
+        { "name": "Current User", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/me" } },
+        { "name": "Logout", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/logout" } }
+      ]
+    },
+    {
+      "name": "Public Website Data",
+      "item": [
+        {"name":"Home page","request":{"method":"GET","url":"{{baseUrl}}/home"}},
+        {"name":"Site settings","request":{"method":"GET","url":"{{baseUrl}}/settings"}},
+        {"name":"Service categories","request":{"method":"GET","url":"{{baseUrl}}/service-categories"}},
+        {"name":"Education category details","request":{"method":"GET","url":"{{baseUrl}}/service-categories/education/details"}},
+        {"name":"Social category details","request":{"method":"GET","url":"{{baseUrl}}/service-categories/social/details"}},
+        {"name":"Cultural category details","request":{"method":"GET","url":"{{baseUrl}}/service-categories/cultural/details"}},
+        {"name":"Sports category details","request":{"method":"GET","url":"{{baseUrl}}/service-categories/sports/details"}},
+        {"name":"Legal category details","request":{"method":"GET","url":"{{baseUrl}}/service-categories/legal/details"}},
+        {"name":"Membership plans","request":{"method":"GET","url":"{{baseUrl}}/membership-plans"}},
+        {"name":"Statistics","request":{"method":"GET","url":"{{baseUrl}}/statistics"}},
+        {"name":"Library","request":{"method":"GET","url":"{{baseUrl}}/library-items?per_page=12"}},
+        {"name":"Organizations","request":{"method":"GET","url":"{{baseUrl}}/organizations"}},
+        {"name":"Services","request":{"method":"GET","url":"{{baseUrl}}/services"}},
+        {"name":"Service details by slug","request":{"method":"GET","url":"{{baseUrl}}/services/scholarships"}},
+        {"name":"News","request":{"method":"GET","url":"{{baseUrl}}/news"}},
+        {"name":"Events","request":{"method":"GET","url":"{{baseUrl}}/events"}},
+        {"name":"Initiatives","request":{"method":"GET","url":"{{baseUrl}}/initiatives"}},
+        {"name":"Partners","request":{"method":"GET","url":"{{baseUrl}}/partners"}}
+      ]
+    },
+    {
+      "name": "Public Forms",
+      "item": [
+        {"name":"Newsletter subscription","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"email\": \"visitor@example.com\"\n}"},"url":"{{baseUrl}}/newsletter/subscribe"}},
+        {"name":"Contact us","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"زائر الموقع\",\n  \"email\": \"visitor@example.com\",\n  \"subject\": \"استفسار\",\n  \"message\": \"هذه رسالة اختبار\"\n}"},"url":"{{baseUrl}}/contact"}},
+        {"name":"Legal consultation","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"requester_name\": \"زائر الموقع\",\n  \"requester_email\": \"visitor@example.com\",\n  \"consultation_type\": \"عام\",\n  \"subject\": \"طلب استشارة\",\n  \"details\": \"تفاصيل الطلب\"\n}"},"url":"{{baseUrl}}/legal-consultations"}}
+      ]
+    },
+    {
+      "name": "Content Management (requires Login)",
+      "item": [
+        {"name":"Create news","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"خبر تجريبي\",\n  \"excerpt\": \"ملخص الخبر\",\n  \"body\": \"نص الخبر\",\n  \"is_published\": true\n}"},"url":"{{baseUrl}}/news"}},
+        {"name":"Update news","request":{"method":"PUT","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"خبر محدث\",\n  \"is_published\": true\n}"},"url":"{{baseUrl}}/news/{{itemId}}"}},
+        {"name":"Delete news","request":{"method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/news/{{itemId}}"}},
+        {"name":"Create service","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"خدمة تجريبية\",\n  \"is_published\": true\n}"},"url":"{{baseUrl}}/services"}},
+        {"name":"Create event","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"فعالية تجريبية\",\n  \"event_date\": \"2026-08-01\",\n  \"is_published\": true\n}"},"url":"{{baseUrl}}/events"}},
+        {"name":"Create initiative","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"مبادرة تجريبية\",\n  \"is_published\": true\n}"},"url":"{{baseUrl}}/initiatives"}},
+        {"name":"Create partner","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"شريك تجريبي\",\n  \"is_published\": true\n}"},"url":"{{baseUrl}}/partners"}}
+      ]
+    }
+  ]
+}

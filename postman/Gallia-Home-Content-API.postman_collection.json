@@ -1,0 +1,101 @@
+{
+  "info": {
+    "_postman_id": "7d719e2d-8aa5-4df8-9b39-gallia-home-content",
+    "name": "Gallia Home Content API",
+    "description": "Collection لمراجعة بيانات الصفحة الرئيسية: الإعدادات واللوجو والخدمات والأخبار والفعاليات، مع CRUD للموارد المحمية بعد تسجيل الدخول.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" },
+    { "key": "itemId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Public Home",
+      "item": [
+        { "name": "Home page content", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/home" } },
+        { "name": "Site settings and logo", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/settings" } },
+        { "name": "Services", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/services" } },
+        { "name": "Service details by slug", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/services/membership" } },
+        { "name": "News", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/news" } },
+        { "name": "Events", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/events" } }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login as Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.token) pm.collectionVariables.set('token', data.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@community.test\",\n  \"password\": \"password\"\n}" },
+            "url": "{{baseUrl}}/login"
+          }
+        },
+        { "name": "Current User", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/me" } }
+      ]
+    },
+    {
+      "name": "Protected Content Management",
+      "item": [
+        {
+          "name": "Create service",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"خدمة تجريبية\",\n  \"slug\": \"test-service\",\n  \"excerpt\": \"ملخص الخدمة\",\n  \"link\": \"/test-service\",\n  \"is_published\": true\n}" },
+            "url": "{{baseUrl}}/services"
+          }
+        },
+        {
+          "name": "Create news",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"خبر تجريبي\",\n  \"slug\": \"test-news\",\n  \"excerpt\": \"ملخص الخبر\",\n  \"body\": \"نص الخبر\",\n  \"is_published\": true\n}" },
+            "url": "{{baseUrl}}/news"
+          }
+        },
+        {
+          "name": "Create event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"فعالية تجريبية\",\n  \"slug\": \"test-event\",\n  \"excerpt\": \"ملخص الفعالية\",\n  \"event_date\": \"2026-08-01\",\n  \"is_published\": true\n}" },
+            "url": "{{baseUrl}}/events"
+          }
+        },
+        {
+          "name": "Update item",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"عنوان محدث\",\n  \"excerpt\": \"ملخص محدث\",\n  \"is_published\": true\n}" },
+            "url": "{{baseUrl}}/news/{{itemId}}"
+          }
+        },
+        {
+          "name": "Delete item",
+          "request": { "method": "DELETE", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/news/{{itemId}}" }
+        }
+      ]
+    }
+  ]
+}

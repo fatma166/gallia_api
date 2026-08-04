@@ -1,0 +1,588 @@
+{
+    "info":  {
+                 "name":  "Gallia Dynamic Site API - Full Collection",
+                 "description":  "Collection شاملة لدوال API الخاصة بموقع الجالية الإلكترونية، تشمل المصادقة، الصفحة الرئيسية، الخدمات، الأخبار، الفعاليات، تفاصيل الفعالية، المبادرات، الشركاء، النشرة البريدية ولوحة التحكم عبر API.",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://127.0.0.1:8000/api",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "token",
+                         "value":  "",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "newsId",
+                         "value":  "1",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "newsSlug",
+                         "value":  "sudanese-diaspora-conference-2025",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "eventId",
+                         "value":  "1",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "eventSlug",
+                         "value":  "sudanese-diaspora-conference-2025",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "serviceId",
+                         "value":  "1",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "initiativeId",
+                         "value":  "1",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "partnerId",
+                         "value":  "1",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "pageSlug",
+                         "value":  "about",
+                         "type":  "string"
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "Auth",
+                     "item":  [
+                                  {
+                                      "name":  "Register",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/register",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"name\":\"Demo User\",\"email\":\"demo@example.com\",\"password\":\"password\",\"password_confirmation\":\"password\"}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Login - saves token",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "type":  "text/javascript",
+                                                                       "exec":  [
+                                                                                    "const json = pm.response.json();",
+                                                                                    "if (json.token) pm.collectionVariables.set(\"token\", json.token);",
+                                                                                    "if (json.data \u0026\u0026 json.data.token) pm.collectionVariables.set(\"token\", json.data.token);"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/login",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"email\":\"admin@gallia.local\",\"password\":\"password\"}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Current User",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/me"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Logout",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/logout"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Home and Public Sections",
+                     "item":  [
+                                  {
+                                      "name":  "Home",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/home"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Settings",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/settings"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Statistics",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/statistics"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Home Statistics",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/home-statistics"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Pages",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pages"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Page by slug",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/pages/{{pageSlug}}"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Events",
+                     "item":  [
+                                  {
+                                      "name":  "List Events",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/events?per_page=12"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Latest Events",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/events/latest?per_page=6"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Show Event by ID or Slug",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/events/{{eventSlug}}"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Event Details for Website",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/events/{{eventSlug}}/details"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Create Event (Admin/Editor)",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/events",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"title\":\"فعالية تجريبية من بوستمان\",\"slug\":\"postman-event\",\"excerpt\":\"ملخص الفعالية كما يظهر في الموقع\",\"body\":\"تفاصيل الفعالية كاملة\",\"image\":\"/event-detail-reference.png\",\"event_date\":\"2026-08-01\",\"published_at\":\"2026-07-29\",\"is_published\":true,\"metadata\":{\"venue\":\"دبي - الإمارات\",\"time\":\"9:00 AM\",\"attendees\":\"500+ مشارك\",\"phone\":\"+971 50 123 4567\",\"email\":\"events@ecommunity.org\",\"tracks\":[\"التواصل وبناء الأثر\",\"الاستثمار والتنمية\",\"التعليم وبناء القدرات\"],\"additional_info\":\"معلومات إضافية تظهر في كارد تفاصيل الفعالية.\",\"cta_label\":\"احجز مقعدك الآن\"}}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update Event",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/events/{{eventId}}",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"title\":\"تحديث فعالية\",\"slug\":\"updated-event\",\"excerpt\":\"ملخص محدث\",\"body\":\"محتوى محدث\",\"is_published\":true,\"metadata\":{\"tracks\":[\"محور أول\",\"محور ثاني\"]}}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete Event",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/events/{{eventId}}"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "News",
+                     "item":  [
+                                  {
+                                      "name":  "List News",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/news?per_page=12"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Latest News",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/news/latest?per_page=6"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Show News by ID or Slug",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/news/{{newsSlug}}"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Related News",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/news/{{newsId}}/related?limit=3"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Services",
+                     "item":  [
+                                  {
+                                      "name":  "List Services",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/services?per_page=20"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Show Service",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/services/{{serviceId}}"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Service Categories",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/service-categories"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Initiatives and Partners",
+                     "item":  [
+                                  {
+                                      "name":  "List Initiatives",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/initiatives?per_page=12"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Show Initiative",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/initiatives/{{initiativeId}}"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "List Partners",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/partners?per_page=12"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Show Partner",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/partners/{{partnerId}}"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Forms",
+                     "item":  [
+                                  {
+                                      "name":  "Newsletter Subscribe",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/newsletter/subscribe",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"email\":\"subscriber@example.com\"}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Contact",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/contact",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"name\":\"زائر الموقع\",\"email\":\"visitor@example.com\",\"phone\":\"+201000000000\",\"message\":\"رسالة تواصل تجريبية\"}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Legal Consultation",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/legal-consultations",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"name\":\"طالب استشارة\",\"email\":\"legal@example.com\",\"phone\":\"+201000000001\",\"message\":\"نحتاج استشارة قانونية\"}"
+                                                               }
+                                                  }
+                                  }
+                              ]
+                 }
+             ]
+}
